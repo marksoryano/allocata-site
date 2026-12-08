@@ -8,6 +8,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#faf7f1">
 <script>document.documentElement.classList.add("js")</script>
+<script src="/assets/site.js" defer></script>
 <style>
 :root{
   --ink:#182a29;--ink-2:#2c403e;--muted:#59635e;--paper:#faf7f1;--sand:#f2ece1;--stone:#e8e0d2;
@@ -248,7 +249,7 @@ footer p{margin:0;font-size:14px;max-width:none}
         <h1 id="hero-title">Thinking About Replacing Your Windows?</h1>
         <p class="lede">A practical guide to help you decide whether replacement makes sense for your home, what affects the cost, and the questions to ask before you hire anyone.</p>
         <div class="cta-row">
-          <a class="cta" href="tel:+18333881840" data-call>
+          <a class="cta" href="tel:+18333881840" data-call data-cta-location="hero">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
             <span>Call <span class="tel">(833) 388-1840</span></span>
           </a>
@@ -358,7 +359,7 @@ footer p{margin:0;font-size:14px;max-width:none}
           <h3>Call this number to get a quote.</h3>
           <p>Speak with a participating window replacement company about your home and the factors above.</p>
         </div>
-        <a class="cta" href="tel:+18333881840" data-call>
+        <a class="cta" href="tel:+18333881840" data-call data-cta-location="cost_section">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
           <span class="tel">(833) 388-1840</span>
         </a>
@@ -598,7 +599,7 @@ footer p{margin:0;font-size:14px;max-width:none}
           <li>We don't provide quotes, estimates, inspections or installation services. If you call the number on this page, any quote comes from the participating company you speak with.</li>
           <li>We may be paid by our advertising partners when you call the number on this page. That doesn't change the information in this guide.</li>
           <li>We don't recommend specific brands or contractors, and no manufacturer or contractor wrote or reviewed this content.</li>
-          <li>This page has no forms, doesn't ask for personal information and doesn't use analytics or advertising trackers. We never call or text you: a call happens only if you choose to make it.</li>
+          <li>This page has no forms and doesn't ask for personal information. It uses no advertising trackers, and uses Google Analytics only if you accept it. We never call or text you: a call happens only if you choose to make it.</li>
           <li>This is general information, not professional, legal or financial advice. Requirements and products vary by location, so consult qualified professionals about your home.</li>
         </ul>
         <p style="margin-top:20px">Read our <a href="/privacy.html">privacy policy</a>.</p>
@@ -612,12 +613,13 @@ footer p{margin:0;font-size:14px;max-width:none}
     <p>© 2026 Allocata Media · Independent homeowner guide</p>
     <nav aria-label="Footer">
       <a href="/privacy.html">Privacy policy</a>
+      <button class="ac-link" type="button" data-consent-settings>Analytics choices</button>
       <a href="/">Allocata Media</a>    </nav>
   </div>
 </footer>
 
 <!-- Mobile call bar: shown only while no other call button is on screen. -->
-<a class="callbar" id="callbar" href="tel:+18333881840" aria-label="Call (833) 388-1840. Call this number to get a quote.">
+<a class="callbar" id="callbar" href="tel:+18333881840" data-cta-location="mobile_sticky" aria-label="Call (833) 388-1840. Call this number to get a quote.">
   <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
   <span><strong class="tel">Call (833) 388-1840</strong><small>Call this number to get a quote.</small></span>
 </a>
