@@ -7,6 +7,7 @@
 <meta name="description" content="An independent, plain-language guide for US homeowners considering window replacement: warning signs, cost factors, styles, materials, energy ratings and a practical checklist.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#faf7f1">
+<script>document.documentElement.classList.add("js")</script>
 <style>
 :root{
   --ink:#182a29;--ink-2:#2c403e;--muted:#59635e;--paper:#faf7f1;--sand:#f2ece1;--stone:#e8e0d2;
@@ -50,6 +51,14 @@ p{color:var(--muted);margin:0 0 1em}
 .cta{display:inline-flex;align-items:center;gap:12px;background:var(--ink);color:#fff;text-decoration:none;font-size:16px;font-weight:600;padding:16px 26px;border-radius:999px;margin:6px 0 0;transition:background .2s}
 .cta:hover{background:var(--ink-2)}
 .cta svg{width:16px;height:16px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.cta-row .cta{margin:0}
+.cta-ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.cta-ghost:hover{background:var(--sand)}
+.tel{font-variant-numeric:tabular-nums;letter-spacing:.01em;white-space:nowrap}
+.call-note{font-size:14px;line-height:1.55;max-width:36em;margin:16px 0 0}
+.call-note strong{color:var(--ink);font-weight:600}
+.call-note a{text-underline-offset:3px}
 .hero-photo{position:relative;margin:0;aspect-ratio:4/3;border-radius:24px;overflow:hidden;background:linear-gradient(160deg,#efe6d6 0%,#f5efe4 55%,#e8dccb 100%);border:1px solid var(--line)}
 .hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 23%}
 
@@ -80,6 +89,26 @@ p{color:var(--muted);margin:0 0 1em}
 .callout h3{font-size:20px;margin-bottom:8px}
 .callout p{margin:0;font-size:16px}
 .alt .callout{background:var(--paper)}
+
+/* Call panel */
+.call-panel{margin-top:26px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px 24px;display:grid;gap:20px}
+.call-panel h3{margin:10px 0 6px}
+.call-panel p{margin:0}
+.call-panel .cta{margin:0;justify-self:start}
+.call-panel .call-note{border-top:1px solid var(--line);padding-top:16px;margin:0;max-width:none}
+
+/* Sticky mobile call bar */
+.callbar{display:none}
+@media (max-width:767px){
+  body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+  .callbar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:20;display:flex;align-items:center;gap:12px;background:var(--ink);color:#fff;text-decoration:none;border-radius:999px;padding:9px 22px 9px 9px;box-shadow:0 10px 30px rgba(24,42,41,.22);transition:transform .25s,opacity .25s,visibility .25s}
+  .callbar .ic{flex:none;width:42px;height:42px;border-radius:50%;background:var(--accent);color:var(--ink);display:grid;place-items:center}
+  .callbar .ic svg{width:19px;height:19px}
+  .callbar strong{display:block;font-size:17px;line-height:1.25;font-weight:600}
+  .callbar small{display:block;font-size:12.5px;line-height:1.3;color:#c6d2c9}
+  .js .callbar{transform:translateY(calc(100% + 24px));opacity:0;visibility:hidden}
+  .js .callbar.show{transform:none;opacity:1;visibility:visible}
+}
 
 /* Factors */
 .factors{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:0 48px;counter-reset:f}
@@ -185,10 +214,13 @@ footer p{margin:0;font-size:14px;max-width:none}
   .checklist{grid-template-columns:1fr 1fr}
   .about-grid{grid-template-columns:1fr 1fr;gap:64px}
   .panel{padding:30px}
+  .call-panel{grid-template-columns:1fr auto;align-items:center;gap:22px 40px;padding:32px 36px}
+  .call-panel .call-note{grid-column:1/-1}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 @media print{
-  .topbar,.hero-photo,.cta,.contents,.totop{display:none}
+  .topbar,.hero-photo,.cta,.contents,.totop,.callbar{display:none!important}
+  body{padding-bottom:0}
   body{background:#fff;font-size:12pt}
   .alt,.about{background:#fff;color:#000}
   .about h2,.about p,.about li{color:#000}
@@ -215,9 +247,16 @@ footer p{margin:0;font-size:14px;max-width:none}
         <p class="notice">An independent guide by Allocata Media. <a href="#about">We are not a contractor.</a></p>
         <h1 id="hero-title">Thinking About Replacing Your Windows?</h1>
         <p class="lede">A practical guide to help you decide whether replacement makes sense for your home, what affects the cost, and the questions to ask before you hire anyone.</p>
-        <a class="cta" href="#guide">Explore the Guide
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v12M3 9l5 5 5-5"/></svg>
-        </a>
+        <div class="cta-row">
+          <a class="cta" href="tel:+18333881840" data-call>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <span>Call <span class="tel">(833) 388-1840</span></span>
+          </a>
+          <a class="cta cta-ghost" href="#guide">Explore the Guide
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v12M3 9l5 5 5-5"/></svg>
+          </a>
+        </div>
+        <p class="call-note"><strong>Call this number to get a quote.</strong> Allocata Media is an independent advertising platform, not a window replacement contractor. Calls are connected through our partner network to participating window replacement companies, who provide any quote. We may be paid when you call. <a href="/privacy.html#calls">How calls are handled</a></p>
       </div>
 
       <figure class="hero-photo">
@@ -312,6 +351,18 @@ footer p{margin:0;font-size:14px;max-width:none}
       <div class="callout">
         <h3>Why this guide doesn't list prices</h3>
         <p>Any single price figure could easily be misleading for your home. A detailed, written estimate from a licensed professional, based on an in-person measurement, is the most reliable way to understand what your project would cost.</p>
+      </div>
+      <div class="call-panel">
+        <div>
+          <div class="eyebrow">Ready to talk to a professional?</div>
+          <h3>Call this number to get a quote.</h3>
+          <p>Speak with a participating window replacement company about your home and the factors above.</p>
+        </div>
+        <a class="cta" href="tel:+18333881840" data-call>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span class="tel">(833) 388-1840</span>
+        </a>
+        <p class="call-note">Allocata Media is an independent advertising platform, not a window replacement contractor. Calls are connected through our partner network to participating window replacement companies, who provide any quote. We may be paid when you call. <a href="/privacy.html#calls">How calls are handled</a></p>
       </div>
     </div>
   </section>
@@ -538,15 +589,16 @@ footer p{margin:0;font-size:14px;max-width:none}
       <div>
         <div class="eyebrow">About this guide</div>
         <h2 id="about-title">An independent resource, not a contractor.</h2>
-        <p>This guide is published by Allocata Media, a performance media company. It's written to give homeowners balanced, general information before they make decisions about their windows.</p>
+        <p>This guide is published by Allocata Media, an independent advertising platform. It's written to give homeowners balanced, general information before they make decisions about their windows.</p>
         <p class="reviewed">Last reviewed: December 2026</p>
       </div>
       <div>
         <ul>
           <li>We are not a window contractor, manufacturer, retailer or installer.</li>
-          <li>We don't provide quotes, estimates, inspections or installation services.</li>
-          <li>We don't recommend specific brands or contractors, and no manufacturer or contractor paid for or reviewed this content.</li>
-          <li>This page has no forms, doesn't ask for personal information and doesn't use analytics or advertising trackers.</li>
+          <li>We don't provide quotes, estimates, inspections or installation services. If you call the number on this page, any quote comes from the participating company you speak with.</li>
+          <li>We may be paid by our advertising partners when you call the number on this page. That doesn't change the information in this guide.</li>
+          <li>We don't recommend specific brands or contractors, and no manufacturer or contractor wrote or reviewed this content.</li>
+          <li>This page has no forms, doesn't ask for personal information and doesn't use analytics or advertising trackers. We never call or text you: a call happens only if you choose to make it.</li>
           <li>This is general information, not professional, legal or financial advice. Requirements and products vary by location, so consult qualified professionals about your home.</li>
         </ul>
         <p style="margin-top:20px">Read our <a href="/privacy.html">privacy policy</a>.</p>
@@ -563,5 +615,24 @@ footer p{margin:0;font-size:14px;max-width:none}
       <a href="/">Allocata Media</a>    </nav>
   </div>
 </footer>
+
+<!-- Mobile call bar: shown only while no other call button is on screen. -->
+<a class="callbar" id="callbar" href="tel:+18333881840" aria-label="Call (833) 388-1840. Call this number to get a quote.">
+  <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+  <span><strong class="tel">Call (833) 388-1840</strong><small>Call this number to get a quote.</small></span>
+</a>
+<script>
+(function(){
+  var bar=document.getElementById("callbar"),buttons=document.querySelectorAll("[data-call]");
+  function update(){
+    var h=window.innerHeight,inView=false;
+    buttons.forEach(function(b){var r=b.getBoundingClientRect();if(r.bottom>0&&r.top<h)inView=true});
+    bar.classList.toggle("show",!inView);
+  }
+  window.addEventListener("scroll",update,{passive:true});
+  window.addEventListener("resize",update);
+  update();
+})();
+</script>
 </body>
 </html>
