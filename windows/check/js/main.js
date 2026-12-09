@@ -550,7 +550,7 @@ function viewResults() {
   return `<section class="step-results">
   <h1 tabindex="-1" class="sr-only-mobile">Your results</h1>
   ${assessmentHTML(o)}
-  <p class="res-ill">${ILL} Figures are placeholders for development, not market prices. Ranges are wide on purpose.</p>
+  <p class="res-ill">${ILL} Figures are illustrative placeholders, not validated market estimates. Ranges are wide on purpose.</p>
   <div id="res-summary">${summaryHTML()}</div>
   ${exploreHTML(o)}
   <details class="assumptions"><summary>What these numbers include and leave out</summary>

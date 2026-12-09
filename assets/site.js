@@ -26,6 +26,9 @@
   var CTA_LOCATIONS = ["hero", "cost_section", "mobile_sticky", "studio_header", "studio_mobile_sticky", "studio_estimate", "studio_report"];
 
   var w = window, d = document;
+  // A page can opt out of Google Analytics and its consent banner with
+  // <html data-ga-off> (used on /windows/check/). Plausible still runs.
+  var GA_OFF = d.documentElement.hasAttribute("data-ga-off");
   w.dataLayer = w.dataLayer || [];
   function gtag() { w.dataLayer.push(arguments); }
   w.gtag = w.gtag || gtag;
@@ -261,7 +264,7 @@
 
   /* ---------- init ---------- */
   var choice = getChoice();
-  if (choice === "granted") startAnalytics();
+  if (choice === "granted" && !GA_OFF) startAnalytics();
   else w["ga-disable-" + GA_ID] = true;
 
   function init() {
@@ -276,13 +279,13 @@
 
     d.addEventListener("click", function (e) {
       var t = e.target.closest && e.target.closest("[data-consent-settings]");
-      if (!t) return;
+      if (!t || GA_OFF) return;
       e.preventDefault();
       returnFocus = t;
       showBanner(true);
     });
 
-    if (!choice) showBanner(false);
+    if (!choice && !GA_OFF) showBanner(false);
   }
 
   if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", init);
