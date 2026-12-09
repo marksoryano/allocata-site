@@ -55,14 +55,6 @@ p{margin:0}
 .progress li.current>*::before{background:var(--sage-deep)}
 .pnum,.plabel{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
-/* Development note: one line on mobile, details on tap */
-.devnote{background:#f3ead4;border-bottom:1px solid #e6d8b4;font-size:12.5px;line-height:1.45;color:#5c4b25}
-.devnote summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center}
-.devnote summary::-webkit-details-marker{display:none}
-.devnote summary .wrap{width:100%;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.devnote summary .wrap::after{content:"  ›";font-weight:700}
-.devnote[open] summary .wrap::after{content:""}
-.dn-body{padding-bottom:8px}
 
 main.wrap{padding-top:16px;padding-bottom:28px;display:block}
 main:focus{outline:none}
@@ -432,9 +424,6 @@ body:not(.consent-ready) .ac-banner{display:none!important}
   .plabel{position:static;width:auto;height:auto;clip:auto;overflow:hidden;font-size:12px;color:var(--muted);white-space:nowrap;text-overflow:ellipsis}
   .progress li.current .plabel{color:var(--ink);font-weight:700}
   .progress li>button:hover .plabel{color:var(--ink);text-decoration:underline}
-  .devnote{font-size:13px}
-  .devnote summary .wrap{white-space:normal}
-  .devnote summary .wrap::after,.devnote[open] .dn-short{display:none}
   .actions{display:flex;flex-wrap:wrap}
   .actions .btn{width:auto}
   .actions .btn.primary{flex:1 1 220px}
@@ -493,7 +482,6 @@ body:not(.consent-ready) .ac-banner{display:none!important}
 /* ---------- Print: the summary only ---------- */
 @media print{
   .appbar,.skip,.site-foot,.noprint,.dock,.ac-banner,.hdr-call,#sticky-call,.callinline,.dock-cta{display:none!important}
-  .devnote{display:block;background:none;border:1px solid #999}
   body{background:#fff;font-size:11pt;padding:0!important}
   .res-assess,.res-sec{border:1px solid #ccc;break-inside:avoid}
   .rep-more{display:block}

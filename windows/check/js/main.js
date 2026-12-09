@@ -550,7 +550,7 @@ function viewResults() {
   return `<section class="step-results">
   <h1 tabindex="-1" class="sr-only-mobile">Your results</h1>
   ${assessmentHTML(o)}
-  <p class="res-ill">${ILL} Figures are illustrative placeholders, not validated market estimates. Ranges are wide on purpose.</p>
+  <p class="res-ill">${ILL} Cost, service-life and energy figures are illustrative placeholders, not validated market estimates. Ranges are wide on purpose. Don't use them for budgeting; get quotes from qualified professionals.</p>
   <div id="res-summary">${summaryHTML()}</div>
   ${exploreHTML(o)}
   <details class="assumptions"><summary>What these numbers include and leave out</summary>
@@ -990,7 +990,6 @@ window.addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer
 /* ---------------- start ---------------- */
 document.documentElement.classList.add("app-ready");
 if (!CONFIG.callCtaEnabled) $("#dev-call-note").textContent = " Calling is turned off in this preview until production approval.";
-if (!isMobile()) $("#devnote").open = true;
 if (!CONFIG.deferConsentUntilInteraction) document.body.classList.add("consent-ready");
 syncConsent();
 goTo(0, { push: false, focus: false });
