@@ -1,8 +1,8 @@
 /*
  * Application configuration.
  *
- * callCtaEnabled: the telephone CTA stays DISABLED in this development
- * build. Turn it on only after production approval and Lead Smart review.
+ * callCtaEnabled: true makes every phone CTA a tel: link (approved after
+ * the Lead Smart review). false shows the number on disabled buttons.
  *
  * deferConsentUntilInteraction: show the analytics consent banner after the
  * visitor's first tap instead of over the first screen. Google Analytics
@@ -13,7 +13,7 @@
  * "validated".
  */
 export const CONFIG = Object.freeze({
-  callCtaEnabled: false,
+  callCtaEnabled: true,
   phoneDisplay: "(833) 388-1840",
   phoneHref: "tel:+18333881840",
   dataStatus: "illustrative",
