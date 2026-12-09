@@ -23,7 +23,7 @@
   var UTM_KEY = "allocata_utm";
   var MAX_AGE_MS = 365 * 24 * 60 * 60 * 1000; // ask again after 12 months
   var UTM_PARAMS = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "utm_id", "utm_source_platform", "utm_creative_format", "utm_marketing_tactic"];
-  var CTA_LOCATIONS = ["hero", "cost_section", "mobile_sticky"];
+  var CTA_LOCATIONS = ["hero", "cost_section", "mobile_sticky", "studio_header", "studio_mobile_sticky", "studio_estimate", "studio_report"];
 
   var w = window, d = document;
   w.dataLayer = w.dataLayer || [];
@@ -181,6 +181,35 @@
     track("phone_click", { cta_location: loc });   // GA4, consent only
     plausibleEvent("phone_click", { cta_location: loc }); // Plausible, cookieless
   }
+  /* ---------- events for interactive tools (e.g. /windows/check/) ----------
+   * window.allocataTrack(name, props) sends an allowlisted event to Plausible
+   * (cookieless) and, only with consent, to GA4. Only listed property keys are
+   * kept, and every value must be a short lowercase code: user-entered text,
+   * ZIP codes, prices and project details can never pass this filter. */
+  var APP_EVENTS = {
+    problem_selected: { problem: 1 },
+    assessment_started: { problem: 1 },
+    assessment_completed: { problem: 1, outcome: 1 },
+    project_configured: { groups: 1, windows: 1 },
+    window_group_added: { method: 1 },
+    estimate_customized: {},
+    economic_simulator_used: {},
+    report_viewed: { problem: 1 },
+    phone_click: { cta_location: 1 }
+  };
+  var SAFE_VALUE = /^[a-z0-9_]{1,40}$/;
+  w.allocataTrack = function (name, props) {
+    if (!Object.prototype.hasOwnProperty.call(APP_EVENTS, name)) return false;
+    var allowed = APP_EVENTS[name], clean = {}, n = 0;
+    if (props) for (var k in props) {
+      if (Object.prototype.hasOwnProperty.call(allowed, k) && typeof props[k] === "string" && SAFE_VALUE.test(props[k])) { clean[k] = props[k]; n++; }
+    }
+    if (name === "phone_click" && CTA_LOCATIONS.indexOf(clean.cta_location) === -1) return false;
+    track(name, clean);
+    plausibleEvent(name, n ? clean : undefined);
+    return true;
+  };
+
   function onGuideClick() {
     plausibleEvent("guide_click");
   }
