@@ -8,6 +8,35 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#faf7f1">
 <script>document.documentElement.classList.add("js")</script>
+<!-- Privacy-friendly analytics by Plausible -->
+<script async src="https://plausible.io/js/pa-_AfpqVVHcyIBApyN5wjke.js"></script>
+<script>
+  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+  plausible.init({
+    // Automatic outbound-link, file-download and form tracking: not needed.
+    outboundLinks: false,
+    fileDownloads: false,
+    formSubmissions: false,
+    // Send only the page path plus UTM tags (no other query parameters or
+    // fragments), and only the referring site and path (no query string).
+    // UTM values that look like an email address or phone number are
+    // replaced with "redacted".
+    transformRequest: function (p) {
+      try {
+        var u = new URL(p.u), q = [];
+        ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"].forEach(function (k) {
+          var v = u.searchParams.get(k);
+          if (!v) return;
+          if (/@/.test(v) || /(^|\D)(\+?1[\s.\-]?)?\(?\d{3}\)?[\s.\-]?\d{3}[\s.\-]?\d{4}(\D|$)/.test(v) || /(^|\D)\d{3}[\s.\-]\d{4}(\D|$)/.test(v)) v = "redacted";
+          q.push(k + "=" + encodeURIComponent(v.slice(0, 100)));
+        });
+        p.u = u.origin + u.pathname + (q.length ? "?" + q.join("&") : "");
+        if (p.r) { var r = new URL(p.r); p.r = r.origin + r.pathname; }
+        return p;
+      } catch (e) { return null; }
+    }
+  })
+</script>
 <script src="/assets/site.js" defer></script>
 <style>
 :root{
@@ -253,7 +282,7 @@ footer p{margin:0;font-size:14px;max-width:none}
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
             <span>Call <span class="tel">(833) 388-1840</span></span>
           </a>
-          <a class="cta cta-ghost" href="#guide">Explore the Guide
+          <a class="cta cta-ghost" href="#guide" data-guide-cta>Explore the Guide
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v12M3 9l5 5 5-5"/></svg>
           </a>
         </div>
@@ -599,7 +628,7 @@ footer p{margin:0;font-size:14px;max-width:none}
           <li>We don't provide quotes, estimates, inspections or installation services. If you call the number on this page, any quote comes from the participating company you speak with.</li>
           <li>We may be paid by our advertising partners when you call the number on this page. That doesn't change the information in this guide.</li>
           <li>We don't recommend specific brands or contractors, and no manufacturer or contractor wrote or reviewed this content.</li>
-          <li>This page has no forms and doesn't ask for personal information. It uses no advertising trackers, and uses Google Analytics only if you accept it. We never call or text you: a call happens only if you choose to make it.</li>
+          <li>This page has no forms and doesn't ask for personal information. It uses no advertising trackers. It counts visits with cookieless Plausible Analytics, and uses Google Analytics only if you accept it. We never call or text you: a call happens only if you choose to make it.</li>
           <li>This is general information, not professional, legal or financial advice. Requirements and products vary by location, so consult qualified professionals about your home.</li>
         </ul>
         <p style="margin-top:20px">Read our <a href="/privacy.html">privacy policy</a>.</p>

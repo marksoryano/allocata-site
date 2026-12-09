@@ -9,6 +9,11 @@
  *   click (consent granted only). The tel: link itself is never touched.
  * - Only allowlisted parameters are ever sent: no phone numbers, no form or
  *   free-text content, no query parameters other than UTM campaign tags.
+ *
+ * Plausible Analytics (cookieless) is loaded by the snippet in each page's
+ * <head> and runs independently of the GA consent choice. This file sends
+ * its custom events: phone_click (with cta_location) and guide_click.
+ * Scroll depth is measured natively by Plausible, so it is not sent here.
  */
 (function () {
   "use strict";
@@ -60,12 +65,21 @@
   }
 
   /* ---------- URL sanitising (no PII, keep UTM tags) ---------- */
+  // A UTM value that looks like an email address or phone number is never
+  // sent: it is replaced with "redacted". (Same rule as the Plausible snippet.)
+  var EMAIL_RE = /@/;
+  var PHONE_RE = /(^|\D)(\+?1[\s.\-]?)?\(?\d{3}\)?[\s.\-]?\d{3}[\s.\-]?\d{4}(\D|$)/;
+  var LOCAL_PHONE_RE = /(^|\D)\d{3}[\s.\-]\d{4}(\D|$)/;
+  function safeUtmValue(v) {
+    if (EMAIL_RE.test(v) || PHONE_RE.test(v) || LOCAL_PHONE_RE.test(v)) return "redacted";
+    return v.slice(0, 100);
+  }
   function pickUtm(search) {
     var out = {}, found = false, params;
     try { params = new URLSearchParams(search); } catch (e) { return null; }
     UTM_PARAMS.forEach(function (k) {
       var v = params.get(k);
-      if (v) { out[k] = v.slice(0, 100); found = true; }
+      if (v) { out[k] = safeUtmValue(v); found = true; }
     });
     return found ? out : null;
   }
@@ -153,12 +167,22 @@
     gtag("event", name, params);
   }
 
-  /* ---------- phone_click ---------- */
+  // Plausible custom event. props must only ever hold fixed allowlisted values.
+  function plausibleEvent(name, props) {
+    if (typeof w.plausible !== "function") return;
+    try { w.plausible(name, props ? { props: props } : undefined); } catch (e) {}
+  }
+
+  /* ---------- phone_click / guide_click ---------- */
   function onPhoneClick(e) {
     var loc = e.currentTarget.getAttribute("data-cta-location");
     if (CTA_LOCATIONS.indexOf(loc) === -1) return;
     // Do not preventDefault: the tel: link opens the dialer as normal.
-    track("phone_click", { cta_location: loc });
+    track("phone_click", { cta_location: loc });   // GA4, consent only
+    plausibleEvent("phone_click", { cta_location: loc }); // Plausible, cookieless
+  }
+  function onGuideClick() {
+    plausibleEvent("guide_click");
   }
 
   /* ---------- consent banner ---------- */
@@ -185,7 +209,7 @@
     banner.setAttribute("aria-label", "Analytics choice");
     banner.hidden = true;
     banner.innerHTML =
-      '<p><strong>Can we use analytics?</strong> With your permission, we use Google Analytics to count visits and calls started from our pages, so we can improve them. It stays off unless you accept, and advertising features are turned off. <a href="/privacy.html#analytics">Privacy policy</a></p>' +
+      '<p><strong>Can we use Google Analytics?</strong> With your permission, we use it to count visits and calls started from our pages, so we can improve them. It stays off unless you accept, and advertising features are turned off. We also count visits with Plausible Analytics, which uses no cookies. <a href="/privacy.html#analytics">Privacy policy</a></p>' +
       '<div class="ac-actions"><button type="button" data-choice="denied">Reject</button><button type="button" data-choice="granted">Accept</button></div>';
     banner.addEventListener("click", function (e) {
       var b = e.target.closest("button[data-choice]");
@@ -218,6 +242,8 @@
 
     var links = d.querySelectorAll("a[href^='tel:'][data-cta-location]");
     for (var i = 0; i < links.length; i++) links[i].addEventListener("click", onPhoneClick);
+    var guides = d.querySelectorAll("[data-guide-cta]");
+    for (var j = 0; j < guides.length; j++) guides[j].addEventListener("click", onGuideClick);
 
     d.addEventListener("click", function (e) {
       var t = e.target.closest && e.target.closest("[data-consent-settings]");
