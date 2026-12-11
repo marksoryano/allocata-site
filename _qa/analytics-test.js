@@ -20,8 +20,9 @@
  *   4. No Google requests without consent, no JS errors, preconnect hints present.
  *
  * Headless Chromium announces "HeadlessChrome" in Sec-CH-UA and Plausible drops it as a bot,
- * so Chromium runs present an Android WebView client hint, as real Facebook/Instagram
- * in-app browsers on Android do. Plausible also ignores navigator.webdriver; the tests
+ * as it does a user agent that disagrees with its client hint. Chromium runs therefore play the
+ * Facebook in-app browser on Android (FB_IAB user agent + Android WebView client hint), which is
+ * also the paid traffic being measured. Plausible also ignores navigator.webdriver; the tests
  * override it so delivery can be measured.
  *
  * Setup: cd _qa && npm install   (Playwright browsers: npx playwright install chromium webkit)
@@ -138,12 +139,16 @@ function unitTests() {
 /* ------------------------------------------------------------------ */
 /* 2. Browser tests                                                    */
 /* ------------------------------------------------------------------ */
+const FB_ANDROID_UA = "Mozilla/5.0 (Linux; Android 14; Pixel 7 Build/UQ1A.240205.004; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/124.0.6367.82 Mobile Safari/537.36 [FB_IAB/FB4A;FBAV/464.0.0.39.109;]";
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".webp": "image/webp", ".ico": "image/x-icon", ".json": "application/json", ".txt": "text/plain" };
 
 async function newContext(browser, engine) {
   const device = devices[engine === "webkit" ? "iPhone 13" : "Pixel 7"];
+  // Chromium plays the Facebook in-app browser on Android (the paid traffic). Its user agent and
+  // client hint must agree (WebView, same version), or Plausible drops the hit as a bot.
   const ctx = await browser.newContext({
     ...device,
+    userAgent: engine === "chromium" ? FB_ANDROID_UA : device.userAgent,
     extraHTTPHeaders: engine === "chromium" ? { "sec-ch-ua": '"Chromium";v="124", "Android WebView";v="124", "Not-A.Brand";v="99"' } : undefined
   });
   await ctx.addInitScript(() => { Object.defineProperty(Navigator.prototype, "webdriver", { get: () => false }); });
