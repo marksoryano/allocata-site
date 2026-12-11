@@ -1,6 +1,8 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Privacy policy — Allocata Media</title><meta name="description" content="How Allocata Media collects, uses and shares information."><style>
 :root{--ink:#182a29;--muted:#596762;--paper:#f7f6f0;--line:#d8ded5;--accent:#b9d6a1}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 Arial,sans-serif}a{color:inherit}header,section,footer{padding:0 max(6vw,24px)}.wrap{max-width:1160px;margin:auto}header .wrap{display:flex;justify-content:space-between;align-items:center;padding:26px 0;border-bottom:1px solid var(--line);gap:24px}.brand{font-size:29px;font-weight:700;letter-spacing:-2px;text-decoration:none}.brand span{color:#69865c}nav{display:flex;gap:26px;font-size:15px}nav a{text-decoration:none;padding:10px 0}.hero{padding-top:100px;padding-bottom:90px}.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}.eyebrow{font-size:13px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}h1,h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.045em;line-height:1.04;margin:22px 0}h1{font-size:clamp(60px,7vw,105px)}h2{font-size:clamp(36px,4vw,58px)}p{color:var(--muted);max-width:540px}.button{display:inline-block;background:var(--ink);color:white;text-decoration:none;padding:14px 24px;margin-top:20px;font-size:15px}.diagram{width:100%;height:auto}.section{padding-top:75px;padding-bottom:75px}.section .wrap{border-top:1px solid var(--line);padding-top:34px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;margin-top:45px}.grid article{border-top:1px solid var(--line);padding-top:20px}.num{font-size:13px;color:#69865c;letter-spacing:1px}h3{font-size:22px;font-weight:500;margin:16px 0 8px}.dark{background:var(--ink);color:var(--paper);padding-top:80px;padding-bottom:80px}.dark p,.dark .eyebrow{color:#c0cec4}.dark .button{background:var(--accent);color:var(--ink)}.split{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}.principles{list-style:none;padding:0;margin:0}.principles li{padding:16px 0;border-bottom:1px solid var(--line)}footer .wrap{display:flex;justify-content:space-between;gap:20px;padding:28px 0;font-size:14px;color:var(--muted)}.policy details{border-bottom:1px solid var(--line);padding:18px 0}.policy details:first-child{border-top:1px solid var(--line)}.policy summary{cursor:pointer;font-size:18px;min-height:32px}.policy details p{margin:12px 0 0;max-width:680px}.small{font-size:14px}@media(max-width:750px){.hero .wrap,.grid,.split{grid-template-columns:1fr;gap:24px}.hero{padding-top:55px;padding-bottom:45px}nav{gap:12px;flex-wrap:wrap}header .wrap{flex-wrap:wrap}.section{padding-top:40px;padding-bottom:40px}footer .wrap{flex-wrap:wrap}}a:focus-visible{outline:2px solid #69865c;outline-offset:5px}.legal{padding-top:60px;padding-bottom:80px}.legal .wrap{max-width:760px}.legal h1{font-size:clamp(44px,6vw,72px)}.legal h2{font-size:26px;letter-spacing:-.02em;margin:40px 0 10px}.legal p,.legal li{max-width:none;color:var(--muted)}.legal ul{padding-left:20px}.legal li{margin:6px 0}</style>
 <!-- Privacy-friendly analytics by Plausible -->
+<link rel="preconnect" href="https://plausible.io">
+<link rel="preconnect" href="https://plausible.io" crossorigin>
 <script async src="https://plausible.io/js/pa-_AfpqVVHcyIBApyN5wjke.js"></script>
 <script>
   window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
@@ -13,19 +15,33 @@
     // fragments), and only the referring site and path (no query string).
     // UTM values that look like an email address or phone number are
     // replaced with "redacted".
+    // Fail-safe: the event is never dropped and nothing unsanitised is sent.
+    // If the page URL can't be parsed or isn't http(s), only the bare page
+    // path is sent; a UTM tag that can't be cleaned is left out; a referrer
+    // that isn't an http(s) address or can't be parsed is left empty.
     transformRequest: function (p) {
+      var page;
+      try { page = location.origin + location.pathname; } catch (e) { page = "https://allocatamedia.com/"; }
       try {
         var u = new URL(p.u), q = [];
+        if (u.protocol !== "https:" && u.protocol !== "http:") throw 0;
+        page = u.origin + u.pathname;
         ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"].forEach(function (k) {
-          var v = u.searchParams.get(k);
-          if (!v) return;
-          if (/@/.test(v) || /(^|\D)(\+?1[\s.\-]?)?\(?\d{3}\)?[\s.\-]?\d{3}[\s.\-]?\d{4}(\D|$)/.test(v) || /(^|\D)\d{3}[\s.\-]\d{4}(\D|$)/.test(v)) v = "redacted";
-          q.push(k + "=" + encodeURIComponent(v.slice(0, 100)));
+          try {
+            var v = u.searchParams.get(k);
+            if (!v) return;
+            if (/@/.test(v) || /(^|\D)(\+?1[\s.\-]?)?\(?\d{3}\)?[\s.\-]?\d{3}[\s.\-]?\d{4}(\D|$)/.test(v) || /(^|\D)\d{3}[\s.\-]\d{4}(\D|$)/.test(v)) v = "redacted";
+            // Cut at 100 characters without splitting an emoji or other surrogate pair.
+            q.push(k + "=" + encodeURIComponent(Array.from(v).slice(0, 100).join("")));
+          } catch (e) {}
         });
-        p.u = u.origin + u.pathname + (q.length ? "?" + q.join("&") : "");
-        if (p.r) { var r = new URL(p.r); p.r = r.origin + r.pathname; }
-        return p;
-      } catch (e) { return null; }
+        p.u = page + (q.length ? "?" + q.join("&") : "");
+      } catch (e) { p.u = page; }
+      try {
+        var r = p.r ? new URL(p.r) : null;
+        p.r = r && (r.protocol === "https:" || r.protocol === "http:") ? r.origin + r.pathname : null;
+      } catch (e) { p.r = null; }
+      return p;
     }
   })
 </script>

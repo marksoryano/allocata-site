@@ -1,0 +1,12 @@
+{
+  "name": "allocata-site-qa",
+  "private": true,
+  "description": "Test tooling for allocatamedia.com. Not published: Jekyll skips folders starting with an underscore.",
+  "scripts": {
+    "analytics": "node analytics-test.js",
+    "analytics:live": "node analytics-test.js --live"
+  },
+  "devDependencies": {
+    "playwright": "1.65.1"
+  }
+}

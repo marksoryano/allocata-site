@@ -10,6 +10,8 @@
 <meta name="theme-color" content="#faf7f1">
 <link rel="stylesheet" href="/windows/check/app.css">
 <!-- Privacy-friendly analytics by Plausible -->
+<link rel="preconnect" href="https://plausible.io">
+<link rel="preconnect" href="https://plausible.io" crossorigin>
 <script async src="https://plausible.io/js/pa-_AfpqVVHcyIBApyN5wjke.js"></script>
 <script>
   window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
@@ -22,19 +24,33 @@
     // fragments), and only the referring site and path (no query string).
     // UTM values that look like an email address or phone number are
     // replaced with "redacted".
+    // Fail-safe: the event is never dropped and nothing unsanitised is sent.
+    // If the page URL can't be parsed or isn't http(s), only the bare page
+    // path is sent; a UTM tag that can't be cleaned is left out; a referrer
+    // that isn't an http(s) address or can't be parsed is left empty.
     transformRequest: function (p) {
+      var page;
+      try { page = location.origin + location.pathname; } catch (e) { page = "https://allocatamedia.com/"; }
       try {
         var u = new URL(p.u), q = [];
+        if (u.protocol !== "https:" && u.protocol !== "http:") throw 0;
+        page = u.origin + u.pathname;
         ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"].forEach(function (k) {
-          var v = u.searchParams.get(k);
-          if (!v) return;
-          if (/@/.test(v) || /(^|\D)(\+?1[\s.\-]?)?\(?\d{3}\)?[\s.\-]?\d{3}[\s.\-]?\d{4}(\D|$)/.test(v) || /(^|\D)\d{3}[\s.\-]\d{4}(\D|$)/.test(v)) v = "redacted";
-          q.push(k + "=" + encodeURIComponent(v.slice(0, 100)));
+          try {
+            var v = u.searchParams.get(k);
+            if (!v) return;
+            if (/@/.test(v) || /(^|\D)(\+?1[\s.\-]?)?\(?\d{3}\)?[\s.\-]?\d{3}[\s.\-]?\d{4}(\D|$)/.test(v) || /(^|\D)\d{3}[\s.\-]\d{4}(\D|$)/.test(v)) v = "redacted";
+            // Cut at 100 characters without splitting an emoji or other surrogate pair.
+            q.push(k + "=" + encodeURIComponent(Array.from(v).slice(0, 100).join("")));
+          } catch (e) {}
         });
-        p.u = u.origin + u.pathname + (q.length ? "?" + q.join("&") : "");
-        if (p.r) { var r = new URL(p.r); p.r = r.origin + r.pathname; }
-        return p;
-      } catch (e) { return null; }
+        p.u = page + (q.length ? "?" + q.join("&") : "");
+      } catch (e) { p.u = page; }
+      try {
+        var r = p.r ? new URL(p.r) : null;
+        p.r = r && (r.protocol === "https:" || r.protocol === "http:") ? r.origin + r.pathname : null;
+      } catch (e) { p.r = null; }
+      return p;
     }
   })
 </script>
